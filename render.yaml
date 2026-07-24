@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: okx-four-price-tool
+    env: python
+    region: singapore
+    plan: free
+    buildCommand: "pip install --upgrade pip"
+    startCommand: "python app.py"
+    healthCheckPath: /
+    autoDeploy: true

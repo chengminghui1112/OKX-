@@ -18,7 +18,9 @@ INST_ID = "BTC-USDT-SWAP"        # OKX 永续合约 BTC-USDT
 BASE_URL = "https://www.okx.com"
 BAR = "1m"                       # 底部周期，1 分钟最细
 LIMIT = 100                      # OKX 单次最多 100 根
-PORT = 8765
+import os
+
+PORT = int(os.environ.get("PORT", 8765))
 TIMEOUT = 15                     # 秒
 
 # OKX /api/v5/market/history-candles 返回字段顺序：
@@ -603,9 +605,9 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
-    srv = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+    srv = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
     print(f"OKX 永续 BTC-USDT 十二时辰四价查询工具已启动:")
-    print(f"  浏览器打开 -> http://127.0.0.1:{PORT}")
+    print(f"  监听地址 -> http://0.0.0.0:{PORT}")
     print("  Ctrl+C 退出")
     try:
         srv.serve_forever()
