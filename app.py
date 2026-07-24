@@ -552,11 +552,14 @@ function copyAll(){
   });
 }
 
-// 默认日期 = 昨天
-(function(){
-  const y=new Date(); y.setDate(y.getDate()-1);
-  document.getElementById('queryDate').value=y.toISOString().slice(0,10);
-})();
+// // 默认日期 = 昨天
+  (function(){
+    const y=new Date(); y.setDate(y.getDate()-1);
+    const dateInput = document.getElementById('queryDate');
+    dateInput.value=y.toISOString().slice(0,10);
+    // 限制最大可选日期为昨天
+    dateInput.max = y.toISOString().slice(0, 10);
+  })();
 </script>
 </body>
 </html>
@@ -575,6 +578,13 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Origin", "*")
         self.end_headers()
         self.wfile.write(body)
+
+    def do_OPTIONS(self):
+        self.send_response(200)
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.end_headers()
 
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
